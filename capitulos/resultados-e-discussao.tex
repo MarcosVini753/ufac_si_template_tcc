@@ -1,0 +1,145 @@
+\chapter{Resultados e Discussão}\label{sec:resultados}
+
+% Resultados do estudo principal pendentes.
+
+\section{Caracterização do Benchmark}
+
+Antes da construção do benchmark definitivo, foi realizado o estudo piloto descrito na Seção~\ref{sec:metodologia-coleta}. Os resultados agregados dos dez repositórios candidatos, anteriores à filtragem linguística e à harmonização definitiva, são apresentados na Tabela~\ref{tab:piloto-coleta}. Esses dados não constituem a caracterização do benchmark final.
+
+\begin{table}[!htb]
+    \centering
+    \caption{Resumo agregado do estudo piloto de coleta.}
+    \label{tab:piloto-coleta}
+    \begin{tabular}{p{8.2cm} r}
+        \toprule
+        \textbf{Indicador} & \textbf{Quantidade} \\
+        \midrule
+        Repositórios processados & 10 \\
+        Objetos retornados pela API & 16.308 \\
+        \textit{Pull requests} removidos & 9.360 \\
+        \textit{Issues} preservadas & 6.948 \\
+        \textit{Issues} com pelo menos um \textit{label} & 3.651 \\
+        \textit{Issues} sem \textit{labels} & 3.297 \\
+        \textit{Issues} com múltiplos \textit{labels} originais & 1.112 \\
+        \textit{Issues} com corpo vazio & 259 \\
+        \bottomrule
+    \end{tabular}
+    \fonte{Elaboração própria.}
+\end{table}
+
+O piloto evidenciou que a existência de \textit{issues} em quantidade elevada não implica, por si só, disponibilidade equivalente de instâncias úteis para classificação: 47,5\% das \textit{issues} observadas não possuíam \textit{labels}, e os esquemas de rotulação variaram entre os projetos. Esses resultados serão utilizados para refinar os critérios de elegibilidade e estimar a necessidade de ampliar o conjunto de repositórios, sem orientar a seleção exclusivamente ao balanceamento das classes.
+
+% TODO: completar as subseções com a caracterização final.
+
+\subsection{Repositórios e Issues Selecionados}
+
+% TODO: preencher após a execução da pesquisa.
+
+\subsection{Distribuição das Classes}
+
+% TODO: preencher após a execução da pesquisa.
+
+\subsection{Distribuição Linguística}
+
+% TODO: preencher após a execução da pesquisa.
+
+\subsection{Conflitos e Casos Excluídos}
+
+% TODO: preencher após a execução da pesquisa.
+
+\subsection{Resultado da Validação Manual}
+
+% TODO: preencher após a execução da pesquisa.
+
+\section{Resultados da Classificação}
+
+% TODO: preencher após a execução da pesquisa.
+
+\subsection{TF-IDF + Regressão Logística}
+
+% TODO: preencher após a execução da pesquisa.
+
+\subsection{TF-IDF + SVM}
+
+% TODO: preencher após a execução da pesquisa.
+
+\subsection{TF-IDF + Random Forest}
+
+% TODO: preencher após a execução da pesquisa.
+
+\subsection{BERTimbau + Regressão Logística}
+
+% TODO: preencher após a execução da pesquisa.
+
+\section{Comparação entre as Abordagens}
+
+% TODO: preencher após a execução da pesquisa.
+
+\subsection{Macro-F1 e Métricas por Classe}
+
+% TODO: preencher após a execução da pesquisa.
+
+\subsection{Matrizes de Confusão}
+
+% TODO: preencher após a execução da pesquisa.
+
+\subsection{Comparação entre Representações Clássica e Contextual}
+
+% TODO: preencher após a execução da pesquisa.
+
+\section{Análise de Erros}
+
+% TODO: preencher após a execução da pesquisa.
+
+\subsection{Principais Tipos de Confusão}
+
+% TODO: preencher após a execução da pesquisa.
+
+\subsection{Ambiguidade Textual}
+
+% TODO: preencher após a execução da pesquisa.
+
+\subsection{Possíveis Inconsistências dos Rótulos de Referência}
+
+% TODO: preencher após a execução da pesquisa.
+
+\subsection{Conteúdo Insuficiente ou Dominado por Código}
+
+% TODO: preencher após a execução da pesquisa.
+
+\section{Generalização entre Projetos}
+
+% Análise exploratória condicionada à composição final do benchmark.
+
+\subsection{Resultados Cross-Project}
+
+% TODO: preencher após a execução da pesquisa.
+
+\subsection{Limitações da Generalização}
+
+% TODO: preencher após a execução da pesquisa.
+
+\section{Discussão}
+
+% TODO: preencher após a execução da pesquisa.
+
+\subsection{Resposta à RQ1}
+
+% TODO: preencher após a execução da pesquisa.
+
+\subsection{Resposta à RQ2}
+
+% TODO: preencher após a execução da pesquisa.
+
+\subsection{Resposta à RQ3}
+
+% TODO: preencher após a execução da pesquisa.
+
+\subsection{Relação com Trabalhos Anteriores}
+
+% TODO: preencher após a execução da pesquisa.
+
+\subsection{Ameaças à Validade}
+
+% TODO: preencher após a execução da pesquisa.
+

@@ -1,0 +1,222 @@
+% =============================================================
+% FUNDAMENTAÇÃO TEÓRICA — estrutura de escrita
+% Projeto: Benchmark de Issues em Português
+%
+% Regra de escopo:
+% Um conceito só deve receber subseção própria se contribuir diretamente
+% para compreender o problema/RQs, fundamentar a metodologia planejada,
+% interpretar os resultados ou permitir comparação direta com um trabalho
+% relacionado importante.
+%
+% Separação silenciosa de escopo:
+% decisões metodológicas concretas que não pertencem à Fundamentação devem
+% simplesmente ser omitidas desta seção. Não inserir no texto acadêmico
+% avisos como “será definido na metodologia”, “será descrito posteriormente”
+% ou equivalentes, salvo quando uma remissão entre seções for necessária
+% para a compreensão do leitor.
+% =============================================================
+
+\chapter{Fundamentação Teórica}\label{sec:fundamentacao}
+
+% Esta seção deve apresentar somente os conceitos necessários para que o
+% leitor compreenda e avalie cientificamente o benchmark, os classificadores
+% escolhidos e o protocolo experimental.
+
+\section{Mineração de Repositórios e Classificação de Issues}\label{sec:msr}
+
+A Mineração de Repositórios de Software (MSR) investiga dados produzidos durante o desenvolvimento de software, como código, registros de mudança e \textit{issues}, para compreender sistemas e processos de engenharia \cite{4659248,https://doi.org/10.1002/smr.344}. 
+
+\subsection{Sistemas de Rastreamento e Classificação Automática de Issues}\label{sec:rastreamento-classificacao}
+
+Sistemas como GitHub Issues, Jira e Bugzilla registram problemas, melhorias e outras demandas \cite{9700173,11514981}. Cada \textit{issue} pode conter título, descrição e metadados, incluindo \textit{labels} atribuídos pelo projeto \cite{9700173,11514981}. A triagem identifica a natureza dessas demandas e orienta seu encaminhamento; quando o volume de relatos cresce, sua classificação manual torna-se mais trabalhosa \cite{KALLIS2021102598}.
+
+A classificação automática busca atribuir categorias às \textit{issues} a partir de seus textos \cite{KALLIS2021102598,LaiqDobslaw2026}. O \textit{Ticket Tagger}, por exemplo, usa título e descrição para distinguir \textit{bug}, \textit{enhancement} e \textit{question} \cite{KALLIS2021102598}. A comparação de classificadores, porém, depende da consistência das categorias usadas como referência \cite{LaiqDobslaw2026,6606585}.
+
+\subsection{Labels, Taxonomias e Harmonização entre Projetos}\label{sec:labels-taxonomias}
+
+Os mantenedores podem criar \textit{labels} próprios para organizar suas \textit{issues} \cite{9700173,10189143}. Por isso, projetos diferentes podem nomear de formas distintas uma mesma categoria ou atribuir significados diferentes a nomes semelhantes \cite{9700173,10189143}. A reunião de dados de vários repositórios exige uma taxonomia comum e regras documentadas de correspondência entre os rótulos originais e as classes do benchmark \cite{9700173,10189143}.
+
+Na NLBSE'23, \textit{labels} sinônimos foram associados às classes \textit{bug}, \textit{feature}, \textit{question} e \textit{documentation} \cite{10189143}. Essa harmonização resolve diferenças de nomenclatura, mas não verifica se cada relato recebeu o rótulo correto no projeto de origem \cite{6606585}.
+
+\section{Benchmarks para Classificação de Issues}\label{sec:benchmarks-datasets}
+
+\subsection{Dataset, Benchmark e Rótulos de Referência}\label{sec:dataset-benchmark}
+
+Neste trabalho, o termo \textit{benchmark} será empregado para designar o recurso experimental composto pelo conjunto de \textit{issues}, pela tarefa de classificação, pelas classes-alvo e pelas condições de avaliação. Essa definição operacional segue a organização adotada na NLBSE'23, que disponibiliza um conjunto de \textit{issue reports}, classes previamente definidas, divisão de treinamento e teste, modelos de referência e uma métrica comum de avaliação \cite{10189143}. A delimitação linguística também integra a composição de um benchmark textual; a NLBSE'23, por exemplo, restringe seu conjunto de classificação de \textit{issue reports} a relatos em inglês \cite{10189143}.
+
+Em classificação supervisionada, os rótulos adotados para treinamento e avaliação funcionam como referência para os modelos \cite{jm3}. Quando são herdados dos repositórios, contudo, podem conter inconsistências \cite{LaiqDobslaw2026,6606585}. Herzig, Just e Zeller identificaram, por inspeção manual de 7.401 relatos de cinco projetos, que 33,8\% dos registros classificados como defeitos correspondiam a outros tipos de atividade \cite{6606585}. Por isso, a origem e a confiabilidade dos rótulos históricos precisam ser documentadas.
+
+\subsection{Documentação e Reutilização}\label{sec:documentacao-reutilizacao}
+
+A documentação de um dataset descreve sua composição, proveniência, coleta, rotulação e usos previstos \cite{gebru2021datasheetsdatasets}. Em dados textuais, deve registrar os critérios de identificação do idioma e a composição linguística observada \cite{bender-friedman-2018-data}. O benchmark proposto não será restrito ao português brasileiro: poderá incluir outras variedades do português, sem pressupor representação equilibrada entre elas ou inferir a variedade dos textos apenas por sua procedência \cite{zampieri-etal-2024-language}.
+
+A reutilização de um benchmark depende da documentação de sua composição, das classes, das divisões de dados e das condições de avaliação \cite{10189143,gebru2021datasheetsdatasets}. Para os resultados experimentais, disponibilizar os artefatos necessários à execução das comparações permite que terceiros repitam a avaliação sobre a mesma versão do recurso \cite{10189143}.
+
+\section{Representação e Classificação de Textos}\label{sec:representacao-classificacao-textos}
+
+Classificadores supervisionados aprendem a associar textos previamente rotulados a categorias \cite{jm3}. Para processar títulos e descrições de \textit{issues}, é preciso converter o texto em uma representação numérica \cite{jm3}.
+
+\subsection{Representação Textual com TF-IDF}\label{sec:tfidf}
+
+O modelo \textit{Bag-of-Words} representa cada documento pela ocorrência ou frequência de termos, produzindo vetores geralmente esparsos e sem informação sobre a ordem das palavras \cite{jm3}. \textit{N-grams} podem acrescentar sequências locais de termos a essa representação \cite{jm3}.
+
+A ponderação TF-IDF combina a frequência de um termo no documento (TF) com a frequência inversa dos documentos em que ele aparece (IDF) \cite{SALTON1988513}. Assim, termos comuns a quase toda a coleção recebem menos peso do que termos mais distintivos \cite{SALTON1988513}. Em sua forma geral, o peso de um termo $t$ em um documento $d$ é dado por $\mathrm{tfidf}(t,d)=\mathrm{tf}(t,d)\times\mathrm{idf}(t)$ \cite{SALTON1988513}. O resultado é um vetor numérico usado como entrada para classificadores clássicos \cite{SALTON1988513,jm3}.
+
+Tokenização e outras operações de pré-processamento afetam quais termos entram nesses vetores \cite{UYSAL2014104}. Seus efeitos dependem do idioma, do domínio e do modelo, de modo que operações como remoção de \textit{stopwords} ou conversão para minúsculas não devem ser pressupostas como benéficas em todos os casos \cite{UYSAL2014104}.
+
+\subsection{Classificadores Supervisionados Clássicos}\label{sec:classificadores-classicos}
+
+Em uma tarefa supervisionada, o classificador aprende a associar as representações dos textos às categorias atribuídas aos exemplos de treinamento \cite{jm3}. Na classificação multiclasse, cada \textit{issue} recebe uma entre classes mutuamente exclusivas; na classificação multilabel, a mesma instância pode receber mais de uma classe \cite{jm3,6471714}. Essa distinção importa quando um projeto aplica simultaneamente \textit{labels} de tipos diferentes ao mesmo relato.
+
+A Regressão Logística relaciona as características de entrada às probabilidades das classes por meio de um modelo linear, que pode ser estendido à classificação multiclasse \cite{jm3}. A \textit{Support Vector Machine} (SVM) busca uma fronteira de decisão com margem entre classes; sua formulação admite diferentes representações e funções de separação \cite{cortes1995support}.
+
+A \textit{Random Forest} combina decisões de várias árvores construídas com componentes aleatórios, incluindo a escolha de atributos candidatos à divisão dos nós \cite{Breiman2001}.
+
+\subsection{Representações Contextuais e BERTimbau}\label{sec:representacoes-bertimbau}
+
+Em representações como TF-IDF, um termo ocupa uma dimensão do vocabulário e seu peso depende da frequência no documento e na coleção \cite{jm3,SALTON1988513}. Essa forma de representação registra padrões lexicais, mas não produz uma representação diferente para cada ocorrência de uma palavra conforme o contexto em que aparece \cite{jm3,devlin-etal-2019-bert}. Representações contextuais, por sua vez, calculam vetores que consideram os demais elementos da sequência \cite{jm3,devlin-etal-2019-bert}.
+
+O \textit{Transformer} emprega mecanismos de atenção para relacionar posições de uma sequência sem depender de processamento recorrente \cite{NIPS2017_3f5ee243}. A \textit{self-attention} permite que a representação de um \textit{token} considere outros \textit{tokens} da entrada \cite{NIPS2017_3f5ee243}. BERT utiliza a parte codificadora dessa arquitetura e é pré-treinado, entre outras tarefas, para recuperar palavras mascaradas a partir do contexto à esquerda e à direita, produzindo representações bidirecionais \cite{devlin-etal-2019-bert}. A bidirecionalidade descrita aqui é própria dessa configuração de BERT, e não de toda aplicação de \textit{Transformers} \cite{devlin-etal-2019-bert}.
+
+O BERTimbau é um modelo da família BERT pré-treinado para português brasileiro, apresentado por \citeonline{inbook}. O trabalho posterior de \citeonline{SOUZA2023110901} detalha seu pré-treinamento, sua avaliação e a análise da tokenização. O modelo oferece uma alternativa contextual às características esparsas de TF-IDF para representar os textos das \textit{issues} \cite{inbook,SOUZA2023110901}. É possível usar representações extraídas de um modelo pré-treinado como atributos de outro classificador ou ajustar seus parâmetros para uma tarefa supervisionada; essas são estratégias diferentes \cite{devlin-etal-2019-bert}. Como o benchmark proposto não será restrito a uma variedade nacional específica, enquanto o BERTimbau foi pré-treinado para português brasileiro, existe uma assimetria entre o escopo linguístico do recurso e o corpus de pré-treinamento do modelo \cite{inbook,SOUZA2023110901}.
+
+\section{Avaliação de Classificadores}\label{sec:avaliacao-classificadores}
+
+Conjuntos de classificação podem apresentar distribuições desiguais entre classes \cite{jm3,SOKOLOVA2009427}. Nessa situação, a acurácia global pode parecer alta mesmo quando o classificador falha nas categorias menos frequentes \cite{jm3,SOKOLOVA2009427}. A distribuição das classes deve, portanto, ser considerada na interpretação das métricas \cite{SOKOLOVA2009427}.
+
+A matriz de confusão relaciona as classes de referência às classes previstas pelo classificador \cite{jm3,SOKOLOVA2009427}. Para uma classe de interesse, os resultados podem ser organizados em verdadeiros positivos (VP), falsos positivos (FP), falsos negativos (FN) e verdadeiros negativos (VN), como ilustra o Quadro~\ref{qua:matriz-confusao}.
+
+\begin{quadro}[!ht]
+    \centering
+    \caption{Matriz de confusão para a classe \textit{bug} em relação às demais classes.}
+    \label{qua:matriz-confusao}
+    \small
+    \begin{tabular}{|l|c|c|} \hline
+        & \multicolumn{2}{c|}{\textbf{Classe prevista}} \\ \cline{2-3}
+        \textbf{Classe de referência} & \textbf{\textit{bug}} & \textbf{demais classes} \\ \hline
+        \textit{bug} & VP & FN \\ \hline
+        demais classes & FP & VN \\ \hline
+    \end{tabular}
+    \fonte{Elaboração própria.}
+\end{quadro}
+
+No exemplo, VP corresponde às \textit{issues} da classe \textit{bug} corretamente classificadas; FP, às \textit{issues} de outras classes classificadas como \textit{bug}; FN, às \textit{issues} da classe \textit{bug} classificadas em outra categoria; e VN, às \textit{issues} de outras classes não classificadas como \textit{bug}. Na classificação multiclasse, essa leitura pode ser feita para cada classe em oposição às demais, embora a matriz completa apresente todas as combinações entre classes reais e previstas.
+
+A precisão mede a proporção de previsões de uma classe que está correta, enquanto a revocação mede a proporção de instâncias reais dessa classe que foram recuperadas \cite{jm3,SOKOLOVA2009427}. Para cada classe, essas medidas são calculadas por:
+
+\begin{equation*}
+    \text{Precisão} = \frac{VP}{VP+FP}, \qquad
+    \text{Revocação} = \frac{VP}{VP+FN}.
+\end{equation*}
+
+O F1 combina precisão e revocação por meio de sua média harmônica \cite{jm3,SOKOLOVA2009427}:
+
+\begin{equation*}
+    F_1 = 2\cdot\frac{\text{Precisão}\cdot\text{Revocação}}{\text{Precisão}+\text{Revocação}}.
+\end{equation*}
+
+O F1 por classe evidencia dificuldades que poderiam ficar ocultas em um valor agregado \cite{SOKOLOVA2009427}. O macro-F1 é a média do F1 calculado separadamente para cada classe, atribuindo o mesmo peso a todas elas \cite{jm3,SOKOLOVA2009427}. Já o \textit{weighted-F1} pondera o F1 de cada classe por seu número de instâncias, de modo que classes mais frequentes têm maior influência no resultado \cite{jm3,SOKOLOVA2009427}. Em dados desbalanceados, examinar ambas as agregações e os resultados individuais ajuda a distinguir o desempenho geral do desempenho nas classes minoritárias \cite{SOKOLOVA2009427}.
+
+A matriz de confusão também permite identificar se relatos de uma classe são confundidos de modo recorrente com outra \cite{jm3,SOKOLOVA2009427}. A inspeção dos textos associados a esses erros pode revelar ambiguidades da taxonomia, informação insuficiente ou inconsistências nos próprios rótulos históricos, cuja confiabilidade não é garantida pela harmonização \cite{6606585}.
+
+Além da escolha das métricas, a confiabilidade da avaliação depende da forma como os dados são divididos entre treinamento, validação e teste \cite{jm3,10.1145/2020408.2020496}. Na avaliação supervisionada, os dados de treinamento servem para ajustar o modelo; dados de validação podem orientar escolhas de configuração; e o teste final deve permanecer fora dessas decisões \cite{jm3,10.1145/2020408.2020496}. Há vazamento de informação quando dados reservados para avaliação influenciam o treinamento ou escolhas do pipeline, como o ajuste do vocabulário e dos pesos de TF-IDF sobre o conjunto completo \cite{10.1145/2020408.2020496}. A inspeção repetida do teste para escolher configurações também compromete sua função de avaliação independente \cite{jm3,10.1145/2020408.2020496}.
+
+A unidade utilizada para dividir os dados também determina o cenário de generalização avaliado \cite{11514981}. Separar \textit{issues} individualmente entre treino e teste mede o desempenho dentro da mistura de projetos representados no conjunto \cite{11514981}. Manter repositórios inteiros fora do treinamento examina o comportamento diante de projetos não vistos, cenário estudado também por \citeonline{11514981}. A presença de \textit{issues} do mesmo repositório em ambos os conjuntos não constitui, por si só, vazamento: ela delimita um cenário diferente de generalização \cite{10.1145/2020408.2020496,11514981}. Relatos duplicados ou muito semelhantes e decisões de preparação tomadas com informação do teste exigem cuidado adicional em qualquer cenário \cite{10.1145/2020408.2020496}.
+
+\section{Trabalhos Relacionados}\label{sec:TrabRel}
+
+O mapeamento de \citeonline{LaiqDobslaw2026} reúne 46 estudos de classificação automática de \textit{issue reports} e identifica abordagens clássicas e modelos de linguagem, além de apontar a dependência de dados históricos e a participação limitada de profissionais nas avaliações.
+
+O \textit{Ticket Tagger}, proposto por \citeonline{KALLIS2021102598}, classifica tipos de \textit{issues} do GitHub a partir de títulos e descrições com uma abordagem baseada em \textit{fastText}. A competição NLBSE'23 organiza essa tarefa como um benchmark com classes e condições comuns de avaliação, reunindo relatos nas categorias \textit{bug}, \textit{feature}, \textit{question} e \textit{documentation}, harmonizando sinônimos de \textit{labels} e estabelecendo modelos de referência baseados em \textit{fastText} e RoBERTa \cite{10189143}. O conjunto exclui relatos multilabel e não escritos em inglês, e a métrica principal adotada é o micro-F1 \cite{10189143}.
+
+A NLBSE'24 dá continuidade à tarefa com um novo benchmark multiclasse formado por 3.000 \textit{issue reports} de cinco projetos de código aberto, rotulados como \textit{bug}, \textit{feature} ou \textit{question} \cite{10.1145/3643787.3648038}. Em conjunto, NLBSE'23 e NLBSE'24 constituem as referências mais próximas deste projeto quanto à definição da tarefa, à organização das classes e ao uso de benchmarks sob protocolos comuns de avaliação, embora não sejam apresentados como recursos específicos para português \cite{10189143,10.1145/3643787.3648038}. Cabe observar que esses benchmarks utilizam o rótulo \textit{feature}, enquanto a taxonomia planejada neste projeto utiliza \textit{enhancement}.
+
+\citeonline{SantosEtAl2023TagIssue} investigam a atribuição automática de \textit{API-domain labels}, destinadas a representar domínios de APIs e habilidades potencialmente necessárias para resolver uma tarefa, utilizando projetos com \textit{issues} em português e inglês. A tarefa é multilabel e não corresponde à classificação do tipo do relato em categorias como \textit{bug}, \textit{enhancement} e \textit{question} \cite{SantosEtAl2023TagIssue}.
+
+\citeonline{CavalcanteSantos2025TechnicalDebt} realizam uma análise qualitativa de 256 \textit{issues} em português provenientes de 88 repositórios do GitHub para investigar diferentes interpretações do conceito de dívida técnica. O estudo disponibiliza os dados e procedimentos empregados na análise, mas sua categorização decorre desse problema de pesquisa e não constitui um benchmark para classificação automática do tipo de \textit{issue} \cite{CavalcanteSantos2025TechnicalDebt}. Em conjunto, esses dois trabalhos demonstram o uso de \textit{issues} em português como objeto empírico, mas em tarefas diferentes da classificação multiclasse considerada neste projeto \cite{SantosEtAl2023TagIssue,CavalcanteSantos2025TechnicalDebt}.
+
+Outros trabalhos exploram modelos contextuais em condições diferentes. O CatIss ajusta um modelo RoBERTa para categorizar \textit{issues} como defeitos, solicitações de melhoria e dúvidas \cite{10.1145/3528588.3528662}. \citeonline{9700173} também usam RoBERTa ajustado, mas formulam a classificação como multilabel, admitindo mais de uma categoria por relato. Essas estratégias diferem do uso de representações extraídas do BERTimbau e da formulação multiclasse adotada neste projeto \cite{10.1145/3528588.3528662,9700173}.
+
+Em outra linha, \citeonline{11514981} avaliaram Regressão Logística, SVM e Random Forest em um conjunto heterogêneo proveniente de diferentes rastreadores de \textit{issues}, com foco na distinção entre relatos de defeito e outros relatos. Examinaram também fatores como o sistema de rastreamento, a linguagem de programação e o desempenho em projetos não presentes no treinamento \cite{11514981}. O estudo sustenta a pertinência de modelos clássicos e evidencia que avaliar projetos conhecidos e desconhecidos responde a perguntas distintas, embora sua tarefa binária difira da taxonomia multiclasse aqui considerada \cite{11514981}.
+
+A NLBSE'22 antecede as edições posteriores e emprega as mesmas três classes previstas neste projeto \cite{10.1145/3528588.3528664}. \citeonline{Ferreira2015Issues} investigou a classificação multiclasse de relatos em inglês com características textuais e classificadores clássicos, reutilizando dados de cinco projetos em Jira e Bugzilla e examinando a generalização entre projetos.
+
+O Quadro~\ref{qua:trabalhos-relacionados-comparativo} compara os estudos mais pertinentes identificados nos materiais da pesquisa. A ordenação segue a proximidade com a tarefa e a taxonomia do presente trabalho, a existência de um \textit{benchmark} comparável, a pertinência dos métodos e o tratamento dos rótulos; por isso, não representa uma avaliação da qualidade científica das publicações. As pesquisas sobre outras tarefas envolvendo \textit{issues} aparecem ao final para explicitar diferenças de objetivo, especialmente no caso de dados em português.
+
+\begingroup
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.16}
+\setlength{\LTleft}{0pt}
+\setlength{\LTright}{0pt}
+\refstepcounter{quadro}\label{qua:trabalhos-relacionados-comparativo}
+\addcontentsline{loq}{quadro}{\protect\numberline{\thequadro}Comparação dos trabalhos relacionados por pertinência}
+\noindent\textbf{Quadro~\thequadro{} -- Comparação dos trabalhos relacionados por pertinência}
+
+% Larguras relativas: a soma das colunas e dos 6 espaçamentos internos ocupa toda a \linewidth.
+\begin{longtable}{@{}p{\dimexpr0.20\linewidth-\tabcolsep\relax}p{\dimexpr0.24\linewidth-\tabcolsep\relax}p{\dimexpr0.22\linewidth-\tabcolsep\relax}p{\dimexpr0.34\linewidth-3\tabcolsep\relax}@{}}
+\toprule
+\textbf{Trabalho} & \textbf{Dados e tarefa} & \textbf{Abordagens} & \textbf{Relação com o TCC} \\
+\midrule
+\endfirsthead
+
+\multicolumn{4}{@{}l}{\textit{Quadro~\thequadro{} -- continuação}}\\
+\toprule
+\textbf{Trabalho} & \textbf{Dados e tarefa} & \textbf{Abordagens} & \textbf{Relação com o TCC} \\
+\midrule
+\endhead
+
+\midrule
+\multicolumn{4}{r@{}}{\textit{Continua na página seguinte.}}\\
+\endfoot
+
+\bottomrule
+\endlastfoot
+
+\textbf{NLBSE'23} \cite{10189143} &
+1.418.201 \textit{issues} do GitHub em inglês; \textit{bug}, \textit{feature}, \textit{question} e \textit{documentation}. &
+Harmonização de sinônimos, exclusão de conflitos multilabel; referências \textit{fastText} e RoBERTa. &
+Principal referência de harmonização e documentação de um \textit{benchmark}; difere pelo idioma, quarta classe e micro-F1 como métrica central. \\ \midrule
+
+\textbf{NLBSE'24} \cite{10.1145/3643787.3648038} &
+3.000 \textit{issues} de cinco projetos do GitHub; \textit{bug}, \textit{feature} e \textit{question}. &
+\textit{Benchmark} com \textit{fastText}, RoBERTa e SetFit como referências; avaliação por weighted-F1. &
+Tarefa multiclasse e conjunto multirrepositório muito próximos; não focaliza um corpus em português. \\ \midrule
+
+\textbf{CatIss} \cite{10.1145/3528588.3528662} &
+Classificação de \textit{issues} em defeitos, melhorias e perguntas. &
+RoBERTa com ajuste fino supervisionado. &
+Taxonomia muito próxima; contrasta com o uso de embeddings do BERTimbau sem ajuste fino na comparação principal. \\ \midrule
+
+\textbf{Colavito et al. (2024)} \cite{COLAVITO2024111838} &
+Classificação de tipos de \textit{issues}; investiga qualidade e inconsistência dos rótulos. &
+Modelos de linguagem pré-treinados; filtros de qualidade e análise de erros. &
+Diretamente pertinente à confiabilidade dos rótulos históricos e às ameaças à validade do \textit{benchmark}. \\ \midrule
+
+\textbf{Andrade et al. (2026)} \cite{11514981} &
+Mais de 660 mil registros de 52 sistemas em Jira, GitHub e Bugzilla; defeito versus não defeito. &
+Regressão Logística, SVM, Random Forest, Naïve Bayes e k-NN; análise entre projetos. &
+Relevante para os baselines clássicos e generalização, mas utiliza classificação binária, não as três classes harmonizadas. \\ \midrule
+
+\textbf{Ferreira (2015)} \cite{Ferreira2015Issues} &
+7.401 \textit{issues} no conjunto de origem, em inglês, de cinco projetos em Jira e Bugzilla; três classes. &
+Características textuais e classificadores clássicos; avaliação dentro e entre projetos. &
+Antecedente nacional; reutiliza um conjunto existente e adota taxonomia distinta. \\ \midrule
+
+\textbf{Santos et al. (2023)} \cite{SantosEtAl2023TagIssue} &
+\textit{Issues} em português e inglês; identificação de domínios de API e habilidades necessárias. &
+Classificação multilabel com informações textuais e do histórico dos projetos. &
+Demonstra uso de \textit{issues} em português, porém rotula domínios técnicos, não tipos \textit{bug}/\textit{enhancement}/\textit{question}. \\ \midrule
+
+\textbf{Cavalcante e Santos (2025)} \cite{CavalcanteSantos2025TechnicalDebt} &
+256 \textit{issues} em português de 88 repositórios; interpretações de dívida técnica. &
+Análise qualitativa das mensagens e categorias de interpretação. &
+Corrobora a viabilidade de estudar \textit{issues} em português, mas não propõe classificação automática dos tipos de relato. \\
+
+\end{longtable}
+\noindent{\footnotesize\textbf{Fonte:} Elaboração própria, com base nos trabalhos citados.}
+\endgroup
+
+O quadro destaca NLBSE'23 e NLBSE'24 como antecedentes próximos na construção de benchmarks. CatIss oferece um contraste entre representações contextuais; \citeonline{COLAVITO2024111838} investigam a qualidade dos rótulos, enquanto \citeonline{11514981} e \citeonline{Ferreira2015Issues} contribuem para a discussão de classificadores clássicos e generalização. Estudos recentes com LLMs ampliam as alternativas de modelagem, sem exigir sua inclusão no núcleo experimental \cite{COLAVITO2025107758,10.1145/3815577,johnston2026labelmatellmdrivenframeworkrefined}.
+
+Os estudos com \textit{issues} em português identificados nos materiais consultados tratam de tarefas diferentes da classificação multiclasse do tipo de relato \cite{SantosEtAl2023TagIssue,CavalcanteSantos2025TechnicalDebt}. Assim, entre os trabalhos comparados, não se identificou a combinação de \textit{benchmark} em português com taxonomia de tipos harmonizada entre repositórios e comparação controlada TF-IDF versus BERTimbau sob um mesmo classificador. Essa constatação é limitada ao conjunto de obras analisadas; não equivale a afirmar a inexistência de outros recursos ou estudos.

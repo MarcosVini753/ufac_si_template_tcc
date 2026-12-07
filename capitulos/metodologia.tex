@@ -1,0 +1,116 @@
+\chapter{Metodologia}\label{sec:metodologia}
+
+% Etapas executadas no passado; etapas planejadas no futuro. Não converter em fatos sem evidência.
+
+\section{Visão Geral do Estudo}
+
+A pesquisa adota uma abordagem de Mineração de Repositórios de Software (MSR), utilizando \textit{issues} provenientes de repositórios públicos como fonte empírica para a construção do benchmark \cite{4659248,https://doi.org/10.1002/smr.344}. O produto científico central será um benchmark de \textit{issues} em português, com preservação dos \textit{labels} originais, uma taxonomia harmonizada e informações de proveniência que permitam auditar sua composição. Cada \textit{issue} constituirá uma unidade de análise, e a entrada textual será formada pela combinação do título com o corpo do relato.
+
+O procedimento será organizado em três etapas: construção do benchmark, execução do protocolo experimental e avaliação dos classificadores. A construção do benchmark fornecerá as evidências para a RQ1; a comparação controlada entre representações e os baselines adicionais sustentará a RQ2; e a análise das previsões incorretas apoiará a RQ3. Quando a composição final do benchmark permitir, também será realizada uma análise exploratória com repositórios não presentes nos dados de treinamento.
+
+\section{Construção do Benchmark}\label{sec:metodologia-benchmark}
+
+A construção do benchmark compreenderá a descoberta e seleção dos repositórios, a coleta das \textit{issues}, a aplicação dos critérios de elegibilidade e a harmonização dos \textit{labels}. Os dados brutos serão preservados separadamente das versões filtradas e harmonizadas. A documentação do recurso registrará sua composição, proveniência, critérios de inclusão e exclusão e transformações relevantes, de forma a favorecer sua compreensão e reutilização \cite{gebru2021datasheetsdatasets,bender-friedman-2018-data}.
+
+\subsection{Descoberta e Seleção dos Repositórios}
+
+No estudo principal, a descoberta de candidatos seguirá um procedimento simples e registrável. Serão utilizadas consultas e fontes públicas para localizar repositórios potencialmente com conteúdo em português. As consultas e fontes efetivamente usadas e os critérios de seleção serão definidos antes do início da coleta principal. Para os repositórios avaliados para composição do benchmark, serão registrados a decisão de inclusão ou exclusão e seu motivo.
+
+Serão elegíveis repositórios públicos com \textit{issue tracker} acessível e quantidade de instâncias que, após a filtragem linguística e a harmonização, permita contribuir para as classes do benchmark. A quantidade mínima final de repositórios e de \textit{issues} será fixada após a aplicação desses filtros, considerando a quantidade de exemplos elegíveis e sua distribuição entre classes e projetos.
+
+% TODO: registrar fontes, consultas, critérios e decisões efetivas.
+
+\subsection{Coleta das Issues}\label{sec:metodologia-coleta}
+
+Antes da definição final dos critérios de composição do benchmark, foi conduzido um estudo piloto com uma amostra inicial de conveniência formada por dez repositórios públicos candidatos. O piloto não teve finalidade de representar a população-alvo do estudo; seu objetivo foi verificar a viabilidade do procedimento de coleta e caracterizar aspectos que influenciam a seleção das instâncias, como volume de \textit{issues}, disponibilidade de \textit{labels}, ocorrência de múltiplos \textit{labels} e completude do conteúdo textual.
+
+A coleta piloto foi realizada por meio do endpoint de \textit{issues} da GitHub REST API (\texttt{GET }\path|/repos/{owner}/{repo}/issues?state=all&per_page=100|), percorrendo-se todas as páginas disponíveis para cada um dos dez repositórios \cite{githubRestIssues}. Registros correspondentes a \textit{pull requests} foram removidos, mantendo-se apenas \textit{issues} \cite{githubRestIssues}. A Tabela~\ref{tab:piloto-coleta} resume os principais resultados dessa etapa, antes da aplicação de filtros de idioma e da taxonomia harmonizada.
+
+A coleta principal seguirá a mesma configuração de API empregada no piloto, com \texttt{state=all}, \texttt{per\_page=100} e paginação completa \cite{githubRestIssues}. Para cada \textit{issue}, serão preservados identificadores necessários à rastreabilidade, datas relevantes, título, corpo e os \textit{labels} presentes no instante da coleta. Esses \textit{labels} constituirão os rótulos históricos de referência utilizados na construção do benchmark; não será reconstruído o histórico de alterações de rotulação anterior ao \textit{snapshot}. A coleta registrará ainda data de execução e versão do código utilizado. Identificadores pessoais sem valor científico para os objetivos do benchmark não serão incluídos na versão distribuída.
+
+\subsection{Filtragem Linguística e Critérios de Elegibilidade}
+
+O benchmark abrangerá \textit{issues} em língua portuguesa, sem restrição prévia a uma variedade nacional específica. Após a coleta, o título e o corpo serão submetidos à identificação automática de idioma com o modelo \texttt{lid.176.bin} do fastText. A abordagem de classificação textual da ferramenta é descrita por \citeonline{joulin-etal-2017-bag}, enquanto a documentação oficial apresenta o modelo de identificação de idiomas \cite{fasttextLanguageIdentification}. O modelo realiza identificação entre 176 categorias linguísticas e inclui o português sob o código \texttt{pt} \cite{fasttextLanguageIdentification}; a NLBSE'23 empregou o mesmo modelo como etapa de filtragem linguística de seu benchmark de \textit{issue reports} \cite{10189143}. Neste estudo, uma \textit{issue} será considerada em português quando seu conteúdo textual for classificado como \texttt{pt} pelo procedimento automático ou confirmado como português durante a revisão manual dos casos problemáticos. Textos muito curtos, multilíngues, com resultado de identificação ambíguo ou dominados por código-fonte, \textit{logs} ou \textit{stack traces} serão submetidos a validação manual antes da decisão de inclusão ou exclusão. O procedimento não buscará atribuir automaticamente uma variedade nacional, como português brasileiro ou europeu, a cada \textit{issue}; a composição linguística efetivamente observada será documentada sem pressupor representatividade equilibrada entre variedades. O procedimento e os motivos de exclusão serão registrados para auditoria.
+
+% TODO: registrar limiares e heurísticas validados.
+
+\subsection{Taxonomia e Harmonização dos Labels}
+
+A análise principal utilizará um benchmark multiclasse com as classes \textit{bug}, \textit{enhancement} e \textit{question}. A classe \textit{documentation} será considerada apenas em uma versão estendida ou análise complementar, caso apresente quantidade e distribuição adequadas após a harmonização. Os \textit{labels} originais serão preservados e mapeados por regras explícitas do tipo \textit{label original} $\rightarrow$ \textit{classe harmonizada}, permitindo agrupar nomenclaturas semanticamente equivalentes sem apagar a informação de origem. Estratégia semelhante é utilizada em benchmarks de classificação de \textit{issues} com taxonomias harmonizadas \cite{10189143}.
+
+A presença de múltiplos \textit{labels} originais não será considerada, por si só, um conflito. Após a harmonização, cada \textit{issue} poderá resultar em zero, uma ou mais classes-alvo distintas. Instâncias sem nenhuma classe-alvo serão preservadas nos dados brutos, mas não integrarão o conjunto multiclasse principal; instâncias associadas a exatamente uma classe-alvo serão elegíveis para esse conjunto; e instâncias associadas a duas ou mais classes-alvo serão registradas como conflitantes e permanecerão disponíveis para auditoria, mas serão excluídas do conjunto multiclasse principal.
+
+% TODO: registrar regras finais e exceções.
+
+\subsection{Validação Manual e Rótulos de Referência}
+
+Uma amostra das \textit{issues} e das regras de mapeamento será revisada manualmente para verificar idioma, adequação da classe e possíveis inconsistências do rótulo histórico. A revisão será realizada sem substituir os \textit{labels} originais, e as discordâncias serão registradas para permitir auditoria. Essa verificação é relevante porque rótulos históricos de sistemas de rastreamento podem conter erros de categorização \cite{6606585}.
+
+% TODO: registrar amostragem e tratamento das discordâncias.
+
+\subsection{Documentação e Versionamento do Benchmark}
+
+A disponibilização priorizará a reutilização do recurso e a repetição dos experimentos centrais. A versão publicada do benchmark deverá identificar sua composição, os repositórios de origem, os \textit{labels} originais, as classes harmonizadas, as regras da taxonomia e as divisões de dados utilizadas na avaliação. Os scripts essenciais de coleta, preparação e experimentação serão disponibilizados com as configurações finais relevantes.
+
+\section{Protocolo Experimental}\label{sec:metodologia-experimentos}
+
+Os experimentos utilizarão a mesma versão do benchmark e divisões de dados comparáveis entre os modelos. O benchmark será separado em um conjunto de desenvolvimento e um conjunto de teste final. Todas as decisões de preparação, seleção de parâmetros e escolha de configuração serão realizadas exclusivamente no conjunto de desenvolvimento, preservando o teste final para a avaliação da configuração já fixada \cite{jm3,10.1145/2020408.2020496}.
+
+\subsection{Preparação dos Textos}
+
+O título e o corpo de cada \textit{issue} serão combinados para formar a entrada textual. As operações de pré-processamento serão definidas por experimentos realizados exclusivamente no conjunto de desenvolvimento.
+
+% TODO: registrar as operações efetivamente selecionadas.
+
+\subsection{Representação com TF-IDF}
+
+As transformações que aprendam estatísticas dos textos, como vocabulário e pesos do TF-IDF, serão ajustadas somente sobre as partições de treinamento de cada procedimento de validação, evitando que informações das partições de avaliação influenciem a preparação da representação textual \cite{jm3,10.1145/2020408.2020496}.
+
+% TODO: documentar a configuração final do TF-IDF.
+
+\subsection{Representação Contextual com BERTimbau}
+
+As representações contextuais serão extraídas pelo BERTimbau Base, na versão \texttt{neuralmind/bert-base-portuguese-cased}. O BERTimbau será utilizado como extrator de representações contextuais, sem \textit{fine-tuning} supervisionado na análise principal \cite{inbook,SOUZA2023110901}. O método de agregação das representações e o tratamento de textos acima do limite do modelo serão definidos exclusivamente no conjunto de desenvolvimento.
+
+% TODO: documentar revisão do modelo, agregação e tratamento dos textos longos.
+
+\subsection{Classificadores Avaliados}
+
+A comparação principal da RQ2 manterá o classificador fixo: Regressão Logística será aplicada tanto à representação TF-IDF quanto às representações contextuais extraídas do BERTimbau Base \cite{inbook,SOUZA2023110901}. Como \textit{baselines} adicionais, serão avaliados TF-IDF + Support Vector Machine (SVM) e TF-IDF + Random Forest.
+
+% TODO: registrar hiperparâmetros efetivamente escolhidos.
+
+\subsection{Divisão dos Dados e Ajuste de Parâmetros}\label{sec:metodologia-split}
+
+Após a consolidação do benchmark, será definida a proporção entre conjunto de desenvolvimento e teste final, considerando a quantidade de instâncias por classe. O conjunto de teste final não participará da seleção de parâmetros, do ajuste de hiperparâmetros, da escolha de operações de pré-processamento nem da seleção do método de agregação das representações contextuais \cite{jm3,10.1145/2020408.2020496}.
+
+Dentro do conjunto de desenvolvimento, as escolhas de configuração serão realizadas por validação cruzada estratificada \cite{jm3}, sem acesso ao teste final \mbox{\cite{10.1145/2020408.2020496}}. Após a seleção da configuração, o modelo será ajustado novamente com todo o conjunto de desenvolvimento e avaliado uma única vez no teste final \cite{jm3}. Sementes aleatórias e configurações relevantes serão registradas para permitir a repetição dos experimentos principais.
+
+A comparação principal utilizará a separação estratificada por \textit{issue}, preservando a distribuição das classes tanto quanto possível.
+
+Antes da divisão dos dados, serão identificadas duplicatas textuais exatas formadas pela combinação normalizada de título e corpo. Instâncias duplicadas não poderão atravessar desenvolvimento e teste final, reduzindo o risco de contaminação entre partições \cite{10.1145/2020408.2020496}; a regra adotada para remoção ou agrupamento será registrada no protocolo.
+
+O desbalanceamento será caracterizado antes da escolha de qualquer técnica de tratamento. Caso sejam utilizados pesos de classe ou reamostragem, essas operações serão restritas às partições de treinamento e, quando aplicável, ao ajuste final sobre o conjunto de desenvolvimento; o teste final manterá sua distribuição original \cite{10189143}.
+
+% TODO: registrar proporção, folds, sementes e regras efetivas.
+
+\section{Avaliação}\label{sec:metodologia-avaliacao}
+
+% Avaliação quantitativa e qualitativa.
+
+\subsection{Métricas}
+
+A métrica principal será o macro-F1, por atribuir o mesmo peso ao F1 de cada classe na medida agregada \cite{jm3,SOKOLOVA2009427}. Também serão reportados precisão, revocação e F1 por classe, weighted-F1 e matriz de confusão \cite{jm3,SOKOLOVA2009427}. Essas medidas permitirão observar diferenças de desempenho entre classes em um benchmark potencialmente desbalanceado \cite{SOKOLOVA2009427}.
+
+\subsection{Análise de Erros}
+
+Além das métricas quantitativas, será realizada análise qualitativa de uma amostra das previsões incorretas. A inspeção buscará identificar padrões como ambiguidade entre categorias, informação textual insuficiente, presença predominante de código ou registros de execução e possíveis inconsistências no rótulo de referência. A estratégia de amostragem será definida antes da inspeção qualitativa final e documentada junto aos resultados. Os resultados serão registrados por versão do benchmark, representação, classificador e divisão de dados, juntamente com os parâmetros e configurações necessários para repetir os experimentos principais.
+
+% TODO: registrar amostragem dos erros.
+
+\subsection{Análise Exploratória Cross-Project}
+
+Como análise exploratória complementar, poderá ser empregado um cenário agrupado por repositório, no qual repositórios inteiros sejam mantidos fora do treinamento para observar a generalização para projetos não vistos \cite{11514981}. Essa análise somente será executada se houver quantidade e diversidade suficientes de repositórios e classes.
+
+% TODO: confirmar a viabilidade.
+

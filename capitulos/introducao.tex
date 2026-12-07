@@ -1,0 +1,67 @@
+\chapter{Introdução}\label{sec:introducao}
+
+% Estrutura conforme o esboço do Projeto de TCC.
+
+\section{Contextualização}
+
+Em plataformas de desenvolvimento, defeitos, melhorias e outras demandas podem ser registrados como \textit{issues}, cujo tipo auxilia atividades de triagem, priorização e encaminhamento \cite{KALLIS2021102598}. Em projetos com grande volume de relatos, diferentes pesquisas investigam técnicas automáticas para apoiar essa classificação, desde métodos tradicionais de aprendizado de máquina até abordagens baseadas em modelos de linguagem \cite{KALLIS2021102598,LaiqDobslaw2026}.
+
+No GitHub, \textit{labels} são utilizados para organizar \textit{issues}, e cada repositório pode adotar rótulos próprios \cite{DBLP:conf/cibse/JuniorBM21}. Em um estudo de larga escala com 10.673.459 \textit{issues} de 13.280 repositórios, \citeonline{DBLP:conf/cibse/JuniorBM21} observaram que 78,75\% dos repositórios analisados utilizavam \textit{labels}.
+
+A utilização de \textit{labels} também permite investigar a classificação automática de \textit{issues} a partir de dados de repositórios reais. Entretanto, a diversidade de rótulos adotados pelos projetos dificulta a comparação direta dos resultados obtidos por diferentes abordagens \cite{9700173,10189143}. Nesse contexto, conjuntos de dados com categorias padronizadas e procedimentos de avaliação definidos podem oferecer uma base comum para estudos experimentais \cite{10189143}.
+
+Um exemplo dessa abordagem é a competição NLBSE'23\footnote{\url{https://nlbse2023.github.io/tools/}}, que constitui uma referência para classificação de \textit{issue reports} ao disponibilizar classes, divisão de treinamento e teste, modelos de referência e uma métrica comum de avaliação \cite{10189143}.
+
+Este trabalho tem como objetivo construir e avaliar um benchmark público de \textit{issues} em português provenientes de repositórios públicos de software. A proposta envolve preservar os \textit{labels} originais, harmonizar rótulos heterogêneos em uma taxonomia comum e documentar o processo de construção do conjunto. A avaliação experimental comparará representações baseadas em TF-IDF e representações contextuais extraídas do BERTimbau sob um mesmo classificador principal, complementadas por \textit{baselines} clássicos e pela análise dos erros produzidos pelos modelos.
+
+\section{Problema de Pesquisa}\label{sec:problema}
+
+A flexibilidade dos \textit{labels} dificulta a agregação direta de \textit{issues} de projetos distintos, pois categorias semanticamente próximas podem ser representadas por nomes diferentes entre repositórios \cite{9700173,10189143}. A construção de conjuntos envolvendo múltiplos projetos requer, portanto, uma taxonomia comum e regras de harmonização entre os rótulos utilizados nos repositórios de origem \cite{10189143}.
+
+Benchmarks recentes, como os utilizados nas competições NLBSE'23 e NLBSE'24, estruturam a classificação de tipos de \textit{issue} sob conjuntos de dados, classes e protocolos comuns de avaliação \cite{10189143,10.1145/3643787.3648038}. A NLBSE'23, especificamente, remove relatos não escritos em inglês de seu conjunto de classificação \cite{10189143}, de modo que seu benchmark não contempla a avaliação dessa tarefa sobre relatos em português.
+
+Há também estudos que utilizam \textit{issues} em português em outros problemas de Engenharia de Software. \citeonline{SantosEtAl2023TagIssue} investigam a atribuição automática de \textit{API-domain labels} a \textit{issues}, inclusive em conjuntos com relatos em português, enquanto \citeonline{CavalcanteSantos2025TechnicalDebt} analisam qualitativamente \textit{issues} em português relacionadas à dívida técnica. Esses trabalhos, entretanto, não adotam a mesma tarefa de classificação multiclasse do tipo de \textit{issue} considerada nesta pesquisa \cite{SantosEtAl2023TagIssue,CavalcanteSantos2025TechnicalDebt}.
+
+Assim, no conjunto de estudos identificado pelo levantamento bibliográfico deste trabalho, permanece espaço para um recurso experimental em português que reúna \textit{issues} de diferentes repositórios sob uma taxonomia harmonizada e permita comparar abordagens de classificação sob condições comuns de avaliação. 
+
+Nesse contexto, esta pesquisa é orientada pelo seguinte problema central: como construir e avaliar um benchmark público de \textit{issues} em português, proveniente de múltiplos repositórios, que harmonize esquemas heterogêneos de rotulação em uma taxonomia comum e permita comparar abordagens de classificação sob um protocolo experimental comum?
+
+\section{Questões de Pesquisa}\label{sec:questoes-pesquisa}
+
+Com base no problema investigado, este trabalho busca responder às seguintes questões de pesquisa:
+
+\begin{description}
+    \item[RQ1] Como harmonizar, de forma explícita e auditável, \textit{labels} heterogêneos de diferentes repositórios em uma taxonomia comum para classificação de \textit{issues} em português?
+    \item[RQ2] Como se compara o desempenho de representações textuais baseadas em TF-IDF e representações contextuais extraídas do BERTimbau na classificação das classes harmonizadas do benchmark?
+    \item[RQ3] Quais padrões de erro são observados nos classificadores avaliados e em quais classes e características textuais eles se concentram?
+\end{description}
+
+\section{Objetivos}\label{sec:objetivos}
+
+Nesta seção estão estabelecidos os objetivos desta pesquisa, tanto de forma geral quanto de forma específica.
+
+\subsection{Objetivo Geral}\label{sec:ObjGeral}
+
+Construir e avaliar um benchmark público de \textit{issues} em português para classificação automática de tipos de \textit{issue} em repositórios de software, com taxonomia harmonizada e protocolo comum de avaliação.
+
+\subsection{Objetivos Específicos}\label{sec:ObjEspec}
+
+\begin{enumerate}
+    \item[a)] Definir uma taxonomia harmonizada para a classificação multiclasse de \textit{issues} provenientes de diferentes repositórios, preservando a relação com os \textit{labels} originais.
+    \item[b)] Construir e documentar um benchmark público de \textit{issues} em português organizado segundo a taxonomia definida.
+    \item[c)] Comparar o desempenho de representações textuais baseadas em TF-IDF e BERTimbau na classificação das classes harmonizadas, considerando também \textit{baselines} clássicos.
+    \item[d)] Identificar e analisar os principais padrões de erro dos classificadores avaliados, considerando as classes e características textuais das \textit{issues}.
+\end{enumerate}
+
+\section{Justificativa}\label{sec:justificativa}
+
+A classificação automática de \textit{issue reports} pode apoiar atividades de organização, triagem e encaminhamento de demandas em projetos de software, especialmente quando o volume de registros torna o tratamento manual mais oneroso \cite{KALLIS2021102598,LaiqDobslaw2026}. A disponibilidade de recursos experimentais adequados também é relevante para que diferentes abordagens possam ser avaliadas sob condições comparáveis \cite{10189143}.
+
+No contexto em português, o levantamento realizado neste trabalho identificou estudos que utilizam \textit{issues} nesse idioma, mas em tarefas distintas da classificação multiclasse do tipo de \textit{issue} \cite{SantosEtAl2023TagIssue,CavalcanteSantos2025TechnicalDebt}. Ao mesmo tempo, benchmarks recentes de referência para essa tarefa, como os empregados na NLBSE'23 e NLBSE'24, não foram concebidos como recursos específicos para relatos em português \cite{10189143,10.1145/3643787.3648038}. A construção de um recurso voltado a esse contexto permite produzir evidências experimentais diretamente sobre esses dados, em vez de depender exclusivamente de resultados obtidos em outros contextos linguísticos.
+
+Além de sustentar a avaliação conduzida neste trabalho, um benchmark público com \textit{labels} de origem preservados, taxonomia harmonizada e protocolo comum de avaliação pode ser reutilizado em estudos posteriores. A documentação de sua composição, processo de coleta, rotulação e usos previstos também fornece informações necessárias para que outros pesquisadores compreendam e utilizem o recurso de forma adequada \cite{gebru2021datasheetsdatasets}. Dessa forma, a contribuição pretendida não se restringe ao desempenho dos classificadores avaliados, mas inclui a disponibilização de um recurso experimental para pesquisas futuras sobre classificação automática de \textit{issues} em português.
+
+\section{Organização do Trabalho}
+
+Além deste capítulo introdutório, o Capítulo~\ref{sec:fundamentacao} apresenta a fundamentação teórica e os trabalhos relacionados. O Capítulo~\ref{sec:metodologia} descreve a construção do benchmark, o protocolo experimental e a avaliação. O Capítulo~\ref{sec:resultados} é destinado à caracterização do benchmark, aos resultados dos classificadores e à discussão das questões de pesquisa. O Capítulo~\ref{sec:conclusoes} reúne as considerações finais, as contribuições, as limitações e os trabalhos futuros. Os apêndices são destinados à taxonomia, às regras de mapeamento, aos critérios de elegibilidade e às configurações experimentais.
+
