@@ -1,0 +1,214 @@
+﻿repository;label_original;issues
+portabilis/i-educar;enhancement;90
+portabilis/i-educar;bug;74
+portabilis/i-educar;good first issue;39
+portabilis/i-educar;hacktoberfest;18
+portabilis/i-educar;discussion;15
+portabilis/i-educar;priority 1;14
+portabilis/i-educar;help wanted;7
+portabilis/i-educar;feature;6
+portabilis/i-educar;website;4
+portabilis/i-educar;priority 0;3
+portabilis/i-educar;priority 2;2
+portabilis/i-educar;off-topic;1
+portabilis/i-educar;waiting-qa;1
+bacen/pix-api;Documentação;95
+bacen/pix-api;FAQ-Pix;64
+bacen/pix-api;cobrança;46
+bacen/pix-api;QR Dinâmico;43
+bacen/pix-api;melhoria;40
+bacen/pix-api;bug;35
+bacen/pix-api;segurança;35
+bacen/pix-api;negócio;21
+bacen/pix-api;Erros dos PSPs;18
+bacen/pix-api;QR Estático;18
+bacen/pix-api;funcionalidade-nova;17
+bacen/pix-api;Dica;16
+bacen/pix-api;vencimento;16
+bacen/pix-api;webhook;16
+bacen/pix-api;duplicada;15
+bacen/pix-api;UX;13
+bacen/pix-api;devolução;9
+bacen/pix-api;txid;8
+bacen/pix-api;location;7
+bacen/pix-api;BR Code;6
+bacen/pix-api;Cálculo valor da Cobrança;6
+bacen/pix-api;wontfix;4
+bacen/pix-api;Requisitos-Minor Version;2
+bacen/pix-api;error-codes;1
+bacen/pix-api;oauth2;1
+bacen/pix-api;QR do Pagador;1
+bacen/pix-api;Requisitos-Major Version;1
+BrasilAPI/BrasilAPI;feature request;54
+BrasilAPI/BrasilAPI;enhancement;15
+BrasilAPI/BrasilAPI;help wanted;13
+BrasilAPI/BrasilAPI;discussion;10
+BrasilAPI/BrasilAPI;question;8
+BrasilAPI/BrasilAPI;documentation;6
+BrasilAPI/BrasilAPI;bug;5
+BrasilAPI/BrasilAPI;good first issue;4
+BrasilAPI/BrasilAPI;welcome;3
+BrasilAPI/BrasilAPI;dependencies;2
+BrasilAPI/BrasilAPI;test;1
+plonegovbr/plonegovbr.portal;Funcionalidade;23
+plonegovbr/plonegovbr.portal;Design;10
+plonegovbr/plonegovbr.portal;Bug;6
+plonegovbr/plonegovbr.portal;Interno;4
+plonegovbr/plonegovbr.portal;CI/CD;3
+plonegovbr/plonegovbr.portal;Conteúdo;3
+plonegovbr/plonegovbr.portal;Documentação;3
+plonegovbr/plonegovbr.portal;Discussão;1
+filipedeschamps/tabnews.com.br;front;190
+filipedeschamps/tabnews.com.br;novo recurso;161
+filipedeschamps/tabnews.com.br;back;160
+filipedeschamps/tabnews.com.br;bug;76
+filipedeschamps/tabnews.com.br;dúvida;36
+filipedeschamps/tabnews.com.br;documentação;12
+filipedeschamps/tabnews.com.br;good first issue;11
+filipedeschamps/tabnews.com.br;em discussão;10
+filipedeschamps/tabnews.com.br;segurança;8
+filipedeschamps/tabnews.com.br;infra;6
+filipedeschamps/tabnews.com.br;SEO;6
+filipedeschamps/tabnews.com.br;acessibilidade;5
+filipedeschamps/tabnews.com.br;repescar;3
+filipedeschamps/tabnews.com.br;testes;3
+filipedeschamps/tabnews.com.br;desempenho;2
+filipedeschamps/tabnews.com.br;responsividade;2
+filipedeschamps/tabnews.com.br;refatoração;1
+nfephp-org/sped-cte;question;10
+nfephp-org/sped-cte;enhancement;6
+nfephp-org/sped-cte;bug;5
+nfephp-org/sped-cte;help wanted;5
+ZeusAutomacao/DFe.NET;duvida;66
+ZeusAutomacao/DFe.NET;waiting feedbac;65
+ZeusAutomacao/DFe.NET;melhorias;47
+ZeusAutomacao/DFe.NET;resolvido;41
+ZeusAutomacao/DFe.NET;bug;39
+ZeusAutomacao/DFe.NET;nf-e;31
+ZeusAutomacao/DFe.NET;novo-recurso;22
+ZeusAutomacao/DFe.NET;nfc-e;18
+ZeusAutomacao/DFe.NET;em-analise;16
+ZeusAutomacao/DFe.NET;impressao;13
+ZeusAutomacao/DFe.NET;anuncio;12
+ZeusAutomacao/DFe.NET;Danfe;11
+ZeusAutomacao/DFe.NET;reforma tributária;9
+ZeusAutomacao/DFe.NET;ct-e;8
+ZeusAutomacao/DFe.NET;duplicado;8
+ZeusAutomacao/DFe.NET;epic;8
+ZeusAutomacao/DFe.NET;erro-tls;8
+ZeusAutomacao/DFe.NET;sugestao;8
+ZeusAutomacao/DFe.NET;dica;7
+ZeusAutomacao/DFe.NET;tributação;7
+ZeusAutomacao/DFe.NET;verificacao;7
+ZeusAutomacao/DFe.NET;.net-core;6
+ZeusAutomacao/DFe.NET;app-teste-nf-e;5
+ZeusAutomacao/DFe.NET;nota-técnica;5
+ZeusAutomacao/DFe.NET;pendente-verificacao;5
+ZeusAutomacao/DFe.NET;possivel-bug;5
+ZeusAutomacao/DFe.NET;erro-causado-pela-sefaz;4
+ZeusAutomacao/DFe.NET;erro-serializacao;4
+ZeusAutomacao/DFe.NET;importante;4
+ZeusAutomacao/DFe.NET;nuget;4
+ZeusAutomacao/DFe.NET;backlog;3
+ZeusAutomacao/DFe.NET;certificado-digital;3
+ZeusAutomacao/DFe.NET;layout-xml;3
+ZeusAutomacao/DFe.NET;noticia;3
+ZeusAutomacao/DFe.NET;rejeicao;3
+ZeusAutomacao/DFe.NET;resposta-pendente;3
+ZeusAutomacao/DFe.NET;sem-resposta-autor;3
+ZeusAutomacao/DFe.NET;xml;3
+ZeusAutomacao/DFe.NET;artigo;2
+ZeusAutomacao/DFe.NET;certificado-digital-a3;2
+ZeusAutomacao/DFe.NET;concorrencia-thread;2
+ZeusAutomacao/DFe.NET;contingencia-nfce;2
+ZeusAutomacao/DFe.NET;erro-validacao-schema;2
+ZeusAutomacao/DFe.NET;mdf-e;2
+ZeusAutomacao/DFe.NET;nfe4;2
+ZeusAutomacao/DFe.NET;contingencia;1
+ZeusAutomacao/DFe.NET;distribuicao-dfe-nfe;1
+ZeusAutomacao/DFe.NET;em-desenvolvimento;1
+ZeusAutomacao/DFe.NET;emissor-grauito;1
+ZeusAutomacao/DFe.NET;erro-certificado-digital;1
+ZeusAutomacao/DFe.NET;manifestacao;1
+ZeusAutomacao/DFe.NET;nota-nfe-devolucao;1
+ZeusAutomacao/DFe.NET;off-topic;1
+ZeusAutomacao/DFe.NET;pesquisa;1
+ZeusAutomacao/DFe.NET;relatórios;1
+ZeusAutomacao/DFe.NET;v2.0.0;1
+novosga/novosga;bug;85
+novosga/novosga;enhancement;83
+novosga/novosga;feature;68
+novosga/novosga;task;46
+novosga/novosga;wontfix;45
+novosga/novosga;done;25
+novosga/novosga;question;22
+novosga/novosga;invalid;8
+novosga/novosga;duplicate;3
+novosga/novosga;test;2
+interlegis/sapl;bug;527
+interlegis/sapl;ideia;232
+interlegis/sapl;migração;146
+interlegis/sapl;prioridade alta;92
+interlegis/sapl;compilação;71
+interlegis/sapl;painel;56
+interlegis/sapl;qualidade;48
+interlegis/sapl;requisitos;37
+interlegis/sapl;wontfix;36
+interlegis/sapl;arquitetura;34
+interlegis/sapl;question;34
+interlegis/sapl;descricão inválida;29
+interlegis/sapl;revisando;22
+interlegis/sapl;ambiente;15
+interlegis/sapl;gerência;14
+interlegis/sapl;invalid;14
+interlegis/sapl;prioridade baixa;13
+interlegis/sapl;proposição;13
+interlegis/sapl;enhancement;12
+interlegis/sapl;estrutural;12
+interlegis/sapl;help wanted;12
+interlegis/sapl;usabilidade;12
+interlegis/sapl;duplicate;11
+interlegis/sapl;jackpot;11
+interlegis/sapl;remodelagem;11
+interlegis/sapl;relatórios;7
+interlegis/sapl;modification;6
+interlegis/sapl;[3.2.x] bad object;5
+interlegis/sapl;crud;5
+interlegis/sapl;fazendo;5
+interlegis/sapl;repetida;5
+interlegis/sapl;Norma;4
+interlegis/sapl;busca-textual;2
+interlegis/sapl;refatoração;2
+OCA/l10n-brazil;bug;415
+OCA/l10n-brazil;stale;199
+OCA/l10n-brazil;enhancement;106
+OCA/l10n-brazil;14.0;32
+OCA/l10n-brazil;16.0;31
+OCA/l10n-brazil;12.0;28
+OCA/l10n-brazil;new feature;28
+OCA/l10n-brazil;question;25
+OCA/l10n-brazil;8.0;19
+OCA/l10n-brazil;7.0;15
+OCA/l10n-brazil;help wanted;15
+OCA/l10n-brazil;trunk;13
+OCA/l10n-brazil;work in progress;11
+OCA/l10n-brazil;refactoring;9
+OCA/l10n-brazil;good first issue;8
+OCA/l10n-brazil;no stale;7
+OCA/l10n-brazil;10.0;4
+OCA/l10n-brazil;invalid;4
+OCA/l10n-brazil;9.0;3
+OCA/l10n-brazil;15.0;2
+OCA/l10n-brazil;18.0;2
+OCA/l10n-brazil;duplicate;2
+OCA/l10n-brazil;needs fixing;2
+OCA/l10n-brazil;reforma tributária;2
+OCA/l10n-brazil;13.0;1
+OCA/l10n-brazil;17.0;1
+OCA/l10n-brazil;blocked;1
+OCA/l10n-brazil;migration;1
+OCA/l10n-brazil;mod:l10n_br_account;1
+OCA/l10n-brazil;mod:l10n_br_fiscal;1
+OCA/l10n-brazil;mod:l10n_br_nfe;1
+OCA/l10n-brazil;needs review;1
+OCA/l10n-brazil;series:18.0;1
